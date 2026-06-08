@@ -1,0 +1,124 @@
+.hero {
+    height: auto !important;
+    max-width: $container-max-width;
+    margin: 0 auto;
+
+    &__image-container {
+        position: relative;
+        padding: 0 1rem;
+        grid-row: 1 / -1;
+        grid-column: 1;
+        margin-bottom: 6rem;
+
+        img {
+            height: 600px;
+            object-fit: cover;
+            border-radius: 30rem 30rem 0 0;
+        }
+
+        &::after {
+            content: '';
+            display: block;
+            position: absolute;
+            bottom: -45%;
+            left: 50%;
+            height: 100%;
+            width: 70%;
+            transform: translateX( -50% );
+            background-image: url('../images/confetti.svg');
+            background-position: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        @include from($tablet) {
+            padding: 0 4rem;
+            margin-bottom: 8rem;
+
+            &::after {
+                width: 50%;
+            }
+        }
+
+        @include from($desktop) {
+            padding: 0 2rem;
+            margin-bottom: 0;
+            grid-column: 2;
+
+            img {
+                height: 100%;
+                object-fit: cover;
+            }
+
+            &::after {
+                bottom: -50%;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                transform: none;
+            }
+        }
+    }
+
+    &__grid-container {
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: repeat(5, 1fr);
+        margin-bottom: 2rem;
+
+        @include from($desktop) {
+            grid-template-columns: 30% 40% 30%;
+            grid-template-rows: repeat(2, 1fr);
+            margin-bottom: 10rem;
+        }
+
+        .hero-column {
+            &__image {
+                img {
+                    height: 100px;
+                    width: 100px;
+                }
+            }
+
+            &:nth-child(1) {
+                .hero-column__image img {
+                    @extend .shape--summertime-sadness;
+                }
+            }
+
+            &:nth-child(2) {
+                .hero-column__image img {
+                    @extend .shape--drop;
+                }
+            }
+
+            &:nth-child(3) {
+                .hero-column__image img {
+                    @extend .shape--soft-flower;
+                }
+            }
+
+            &:nth-child(4) {
+                .hero-column__image img {
+                    @extend .shape--flower;
+                }
+            }
+        }
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        font-weight: $weight-bold;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    h1,
+    .h3 {
+        font-style: italic;
+    }
+
+    p {
+        max-width: 100% !important;
+    }
+}

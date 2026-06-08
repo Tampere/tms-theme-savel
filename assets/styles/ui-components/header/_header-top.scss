@@ -1,0 +1,106 @@
+/*!
+ *  Copyright (c) 2021. Geniem Oy
+ */
+
+.site-header {
+    position: sticky;
+    top: $theme-spacing-half;
+    z-index: 6;
+    background: linear-gradient( 178deg, $color-savel-green 25%, $color-savel-darkgreen 100% );
+    color: $navbar-item-navbar-link-color;
+    margin: 0 $theme-spacing-half;
+    border-radius: $theme-spacing-three-quarters;
+    padding: $theme-spacing 0;
+
+    @include from($tablet) {
+        margin: 0 $theme-spacing-oneandhalf;
+        padding: $theme-spacing;
+    }
+
+    @include from($widescreen) {
+        padding: 0;
+    }
+
+    .button {
+        outline-color: $white !important;
+    }
+
+    &__wrapper {
+        max-width: $container-max-width;
+        margin: 0 auto;
+    }
+
+    &__logo-image {
+        max-width: 10rem;
+
+        @include from($desktop) {
+            max-width: 17.2rem;
+        }
+
+        > a {
+            img {
+                @include from($tablet) {
+                    min-width: 200px;
+                }
+            }
+
+            &:focus {
+                outline-offset: .2rem;
+                outline: .15rem dotted $white !important;
+            }
+        }
+    }
+
+    #js-search-toggle {
+        margin-right: $theme-spacing-oneandhalf !important;
+        margin-left: $theme-spacing-oneandhalf !important;
+        border: none;
+        padding: .5rem;
+
+        .icon {
+            margin: 0 !important;
+            color: $color-savel-white !important;
+        }
+    }
+
+    &__popup {
+        bottom: -$theme-spacing-quarter !important;
+        border-radius: $theme-spacing-three-quarters;
+        box-shadow: 0 .0588rem .5rem rgba($black, .1);
+        background: linear-gradient( 178deg, $color-savel-green 25%, $color-savel-darkgreen 100% );
+    }
+
+    .search-form {
+        align-items: normal !important;
+
+        &__input {
+            height: 100%;
+            background-color: transparent !important;
+            border-color: $white !important;
+            color: $white !important;
+            font-size: $body-font-size;
+        }
+
+        .button {
+            &,
+            &:hover,
+            &:focus,
+            &:active {
+                border-color: $white !important;
+                color: $white !important;
+
+                .icon {
+                    fill: $white !important;
+                }
+            }
+        }
+    }
+
+    &__popup {
+        background-color: $color-savel-green;
+    }
+
+    .popup__label {
+        color: $white;
+    }
+}
